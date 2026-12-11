@@ -229,7 +229,7 @@ echo -e "      ${GREEN}\"solana-claude\"${RESET}: { \"command\": \"node\", \"arg
 echo -e '    }'
 echo ""
 echo -e "  ${PURPLE}Key docs:${RESET}"
-echo -e "  ${DIM}DAEMON.md${RESET}   — full architecture, all 55 packages, OODA loop"
+echo -e "  ${DIM}docs/architecture/DAEMON.md${RESET}   — full architecture, all 55 packages, OODA loop"
 echo -e "  ${DIM}SOUL.md${RESET}     — agent identity + trading philosophy (system prompt)"
 echo -e "  ${DIM}SKILL.md${RESET}    — agent skill file (give to any AI to operate SolanaOS)"
 echo -e "  ${DIM}STRATEGY.md${RESET} — multi-venue trading playbook"

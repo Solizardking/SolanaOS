@@ -96,13 +96,13 @@ Runs the full OODA trading loop in simulation mode — no real transactions. Wat
 ## 6. What to Customize
 
 ### Agent personality (`SOUL.md`)
-Edit [`SOUL.md`](SOUL.md) to change the agent's name, persona, and behavior. This is the system prompt.
+Edit [`SOUL.md`](../../SOUL.md) to change the agent's name, persona, and behavior. This is the system prompt.
 
 ### Trading strategy (`strategy.md`)
-Edit [`strategy.md`](STRATEGY.md) for risk tolerance, position sizes, and trading rules.
+Edit [`strategy.md`](../../STRATEGY.md) for risk tolerance, position sizes, and trading rules.
 
 ### Add skills (`skills/`)
-Drop a `SKILL.md` file in [`skills/`](skills/) to give the agent new capabilities. Format:
+Drop a `SKILL.md` file in [`skills/`](../../skills/) to give the agent new capabilities. Format:
 
 ```markdown
 ---

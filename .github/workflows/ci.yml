@@ -30,7 +30,7 @@ jobs:
           cache-dependency-path: 'ui/package-lock.json'
 
       - name: Build Control UI
-        run: cd ui && npm ci && npm run build
+        run: npm ci --prefix ui --workspaces=false && npm run build --prefix ui --workspaces=false
 
       - name: Build solanaos binary
         run: go build -v -ldflags="-s -w" -o build/solanaos .
@@ -50,7 +50,7 @@ jobs:
       - name: Build MCP server
         run: |
           if [ -f mcp-server/package.json ]; then
-            cd mcp-server && npm ci && npm run build
+            npm ci --prefix mcp-server --workspaces=false && npm run build --prefix mcp-server --workspaces=false
           fi
 
   lint:
@@ -101,10 +101,10 @@ jobs:
           node-version: '20'
 
       - name: Verify solanaos-computer package
-        run: cd npm/solanaos && npm pack --dry-run
+        run: npm pack --dry-run --workspaces=false ./npm/solanaos
 
       - name: Verify solanaos-cli package
-        run: cd npm/solanaos-installer && npm pack --dry-run
+        run: npm pack --dry-run --workspaces=false ./npm/solanaos-installer
 
       - name: Verify solanaos-cli package
-        run: cd npm/mawdbot-installer && npm pack --dry-run
+        run: npm pack --dry-run --workspaces=false ./npm/mawdbot-installer

@@ -76,7 +76,7 @@ from the SolanaOS runtime migration.
 </p>
 
 <p>
-  <a href="FORK.md"><strong>⚡ Fork Guide — go live in 15 minutes →</strong></a>
+  <a href="docs/guides/FORK.md"><strong>⚡ Fork Guide — go live in 15 minutes →</strong></a>
 </p>
 
 <p>
@@ -203,7 +203,7 @@ TELEGRAM_BOT_TOKEN=...            # optional — Telegram control surface
 
 | File | What it covers |
 | --- | --- |
-| [DAEMON.md](DAEMON.md) | Full daemon architecture, subsystem table, all 55 packages, hardware layer, OODA loop internals |
+| [DAEMON.md](docs/architecture/DAEMON.md) | Full daemon architecture, subsystem table, all 55 packages, hardware layer, OODA loop internals |
 | [lean/README.md](lean/README.md) | Lean 4.15 migration modules, Percolator/sBPF models, differential checks, pinned integrations, 6-stage roadmap |
 | [lean/services/README.md](lean/services/README.md) | Native Lean 4.36 control API (`solanaos-control-api-lean`), 21 HTTP routes, compatibility tests and limits |
 | [formal/risk-gate/README.md](formal/risk-gate/README.md) | Go ↔ Rust ↔ Lean 4.36 risk-gate parity (20,000 vectors) and exposure-bound theorems for Aster `PerpTrader` |
@@ -212,7 +212,7 @@ TELEGRAM_BOT_TOKEN=...            # optional — Telegram control surface
 | [SOUL.md](SOUL.md) | Agent identity, trading philosophy, memory model, KNOWN/LEARNED/INFERRED epistemology |
 | [STRATEGY.md](STRATEGY.md) | Multi-venue trading strategy: Solana meme spot, Hyperliquid perps, Aster perps, OODA flow, confidence model |
 | [TRADE.md](TRADE.md) | Pump.fun trading agent skill — token classification tiers, execution workflow, Jupiter integration |
-| [TOKEN.md](TOKEN.md) | $CLAWD token — first AI-deployed token on pump.fun, tokenized agent, automated buybacks |
+| [TOKEN.md](docs/project/TOKEN.md) | $CLAWD token — first AI-deployed token on pump.fun, tokenized agent, automated buybacks |
 | [PUMP.md](PUMP.md) | Pump.fun scanner report format, meta analysis pipeline, token data schema |
 | [META.md](META.md) | Pump.fun board meta analysis — cycle position, dominant themes, sniper candidates |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute skills, code, and improvements |
@@ -687,12 +687,12 @@ This monorepo contains product code, client apps, deployment config, registry me
 2. Edit `.env` with your API keys — `.env.example` has the full template with descriptions.
 
 **Architecture docs (read in order):**
-3. [DAEMON.md](DAEMON.md) — full system picture: every subsystem, the OODA loop, all 55 packages, hardware layer.
+3. [DAEMON.md](docs/architecture/DAEMON.md) — full system picture: every subsystem, the OODA loop, all 55 packages, hardware layer.
 4. [SOUL.md](SOUL.md) — agent identity and trading philosophy; use as the system prompt for any LLM.
 5. [SKILL.md](SKILL.md) — complete agent skill file; give to any AI to install and operate SolanaOS in one shot.
 6. [STRATEGY.md](STRATEGY.md) — multi-venue trading playbook: Solana spot, Hyperliquid perps, Aster perps, confidence model.
 7. [TRADE.md](TRADE.md) — pump.fun trading agent skill: token tier classification and Jupiter execution workflow.
-8. [TOKEN.md](TOKEN.md) — $CLAWD, the first AI-deployed token on pump.fun; tokenized agent + automated buybacks.
+8. [TOKEN.md](docs/project/TOKEN.md) — $CLAWD, the first AI-deployed token on pump.fun; tokenized agent + automated buybacks.
 9. [PUMP.md](PUMP.md) — pump.fun scanner report format, meta analysis pipeline, token data schema.
 10. [META.md](META.md) — live board meta: cycle position, dominant themes, sniper candidates.
 

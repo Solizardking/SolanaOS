@@ -2,7 +2,7 @@
 
 Thanks for contributing. This is the public source for the Go runtime, wallet service, gateway, MCP server, npm installers, and all app surfaces.
 
-**Start here:** [FORK.md](FORK.md) — 15-minute guide from fork to running agent.
+**Start here:** [docs/guides/FORK.md](docs/guides/FORK.md) — 15-minute guide from fork to running agent.
 
 ---
 
@@ -11,7 +11,7 @@ Thanks for contributing. This is the public source for the Go runtime, wallet se
 ```bash
 git clone https://github.com/YOUR_HANDLE/SolanaOS.git
 cd SolanaOS
-cp .env.example .env           # fill in API keys (see FORK.md section 2)
+cp .env.example .env           # fill in API keys (see docs/guides/FORK.md section 2)
 
 # Build all services
 make build                     # solanaos binary
@@ -155,7 +155,7 @@ Look for `good first issue` labels:
 - **Telegram commands** — new slash commands in `pkg/channels/telegram/`
 - **MCP tools** — new tools in `mcp-server/src/server.ts`
 - **Tests** — improve coverage in any `pkg/` package
-- **Docs** — improve `FORK.md`, `docs/`, or inline code comments
+- **Docs** — improve `docs/guides/FORK.md`, `docs/`, or inline code comments
 
 ---
 

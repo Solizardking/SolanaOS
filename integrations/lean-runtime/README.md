@@ -1,0 +1,7 @@
+# SolanaOS LEAN restricted decision profile
+
+Separate private service, not the public catalog and not the legacy agent daemon. Every accepted POST /v1/guardian/decision is passed directly to the fixed Guardian executable over stdin. Content-Type must be text/plain, body at most 128 bytes, single skill TAB effect LF request. Unknown, malformed, oversized, timed-out or non-allowlisted inputs deny. Successful results are fixed inspection or paperSimulation markers, not execution of tools or trades. All responses set authorizesExecution and certifiesSkill false.
+
+Build from integrations/lean-runtime with docker build .; the build independently regenerates the Lean oracle, runs process tests and requires the exact recorded executable SHA-256 ea51e31c4702432bc9f805b5a2bccaab220d2e923146361ac086510890351b97. A mismatch must stop deployment, not be waived. HTTP tests exercise the real pinned process. Source fixtures copied from OpenClawd-agent-kit merge 20615a25f79fe7120e7fbd58fce3a10b2058eb9c.
+
+Do not assign a public domain or supply wallet, signer, provider or other credentials. Network isolation and resource/deadline enforcement remain host responsibilities; this service does not prove OS isolation. The public catalog stays read-only and certified admission remains locked. Legacy agent routes are unchanged. Certificate v3 is unsigned; the HTTP wrapper is new and requires independent validation. No execution authorization or chain submission.

@@ -14,6 +14,17 @@ DAEMON_FLAGS=(${SOLANAOS_DAEMON_FLAGS:---no-ooda})
 SOLANAOS_BIN="${SOLANAOS_BIN:-/app/solanaos}"
 SOLANAOS_WEB_BIN="${SOLANAOS_WEB_BIN:-/app/solanaos-web}"
 
+# This image is also used by the Railway operator-console profile. Keep its
+# defaults safe even before the service has been configured.
+if [[ -n "${RAILWAY_ENVIRONMENT_ID:-}" || "${SOLANAOS_HOSTED_CONSOLE:-}" == "true" ]]; then
+  export SOLANAOS_FLY_START_DAEMON=false SOLANAOS_FLY_START_GATEWAY=false
+  export SOLANAOS_DISABLE_WALLET_API=true OODA_MODE=simulated
+  export GATEWAY_AUTH_MODE=password GATEWAY_TAILSCALE_MODE=off
+  export GATEWAY_AUTH_ALLOW_TAILSCALE=false
+  # Do not let arbitrary extra flags override hosted access settings.
+  WEB_FLAGS=()
+fi
+
 export GATEWAY_AUTH_MODE="${GATEWAY_AUTH_MODE:-token}"
 case "$GATEWAY_AUTH_MODE" in
   token) : "${GATEWAY_AUTH_TOKEN:?Set GATEWAY_AUTH_TOKEN as a Fly secret before starting}" ;;

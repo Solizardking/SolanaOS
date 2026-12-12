@@ -35,8 +35,8 @@ FROM node:25-alpine AS frontend-builder
 RUN apk add --no-cache python3 make g++ linux-headers eudev-dev libusb-dev
 
 WORKDIR /src/web/frontend
-COPY web/frontend/package*.json ./
-RUN if [ -f package-lock.json ]; then npm ci --ignore-scripts; else npm install --ignore-scripts; fi
+COPY web/frontend/package.json web/frontend/package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY web/frontend ./
 COPY docs/docs-site /src/docs/docs-site
 RUN npm run build

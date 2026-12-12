@@ -1,0 +1,31 @@
+name: Hosted console smoke
+
+on:
+  pull_request:
+    paths:
+      - Dockerfile.fly
+      - .dockerignore
+      - .github/workflows/hosted-console.yml
+      - deploy/railway-console/**
+      - go.*
+      - '*.go'
+      - cmd/**
+      - internal/**
+      - pkg/**
+      - scripts/**
+      - services/**
+      - web/**
+      - docs/docs-site/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  console:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build and test hosted console image
+        run: bash deploy/railway-console/smoke.sh

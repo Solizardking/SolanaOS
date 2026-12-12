@@ -7,7 +7,8 @@ Start with the [project README](../README.md), then browse by purpose.
 - [Daemon architecture](architecture/DAEMON.md)
 - [System architecture](architecture.md)
 - [Control API](control-api.md)
-- [Deployment](deployment.md)
+- [SolanaOS hosted web console](../deploy/railway-console/README.md)
+- [Pump SDK deployment](deployment.md)
 - [Troubleshooting](TROUBLESHOOTING.md)
 
 ## Getting started
